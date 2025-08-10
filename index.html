@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historias de Usuario - Requisitos Funcionales</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .table-container {
+            padding: 30px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 15px 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #ecf0f1;
+            vertical-align: top;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        tr:hover {
+            background-color: #e8f4fd;
+            transform: scale(1.01);
+            transition: all 0.3s ease;
+        }
+
+        .story-id {
+            font-weight: bold;
+            color: #2c3e50;
+            background: #ecf0f1;
+            padding: 8px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .story-name {
+            font-weight: 600;
+            color: #34495e;
+        }
+
+        .user-type {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .operario {
+            background: #e8f5e8;
+            color: #27ae60;
+        }
+
+        .supervisor {
+            background: #fff3cd;
+            color: #f39c12;
+        }
+
+        .administrativo {
+            background: #f8d7da;
+            color: #e74c3c;
+        }
+
+        .points {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #3498db;
+            background: #ecf0f1;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        .description {
+            text-align: justify;
+            max-width: 250px;
+        }
+
+        .observations {
+            font-style: italic;
+            color: #7f8c8d;
+            max-width: 200px;
+        }
+
+        .criteria {
+            color: #27ae60;
+            font-weight: 500;
+            max-width: 200px;
+        }
+
+        .search-container {
+            margin: 20px 30px;
+            text-align: center;
+        }
+
+        .search-box {
+            padding: 12px 20px;
+            border: 2px solid #bdc3c7;
+            border-radius: 25px;
+            font-size: 16px;
+            width: 300px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-box:focus {
+            border-color: #3498db;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-top: 1px solid #ecf0f1;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #3498db;
+        }
+
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .table-container {
+                padding: 15px;
+            }
+            
+            th, td {
+                padding: 10px 8px;
+                font-size: 12px;
+            }
+            
+            .search-box {
+                width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Historias de Usuario</h1>
+            <p>Requisitos Funcionales del Sistema</p>
+        </div>
+
+        <div class="search-container">
+            <input type="text" class="search-box" placeholder="Buscar historia de usuario..." id="searchInput">
+        </div>
+
+        <div class="table-container">
+            <table id="userStoriesTable">
+                <thead>
+                    <tr>
+                        <th>N° Historia</th>
+                        <th>Nombre</th>
+                        <th>Usuario</th>
+                        <th>Puntos de Esfuerzo</th>
+                        <th>Descripción</th>
+                        <th>Observaciones</th>
+                        <th>Criterios de Aceptación</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="story-id">HU01</td>
+                        <td class="story-name">Registro paso a paso del proceso textil</td>
+                        <td><span class="user-type operario">Operario</span></td>
+                        <td><div class="points">5</div></td>
+                        <td class="description">Como operario, quiero registrar cada paso realizado en la confección para controlar y documentar el proceso completo.</td>
+                        <td class="observations">La interfaz debe ser rápida y sencilla para el uso en planta.</td>
+                        <td class="criteria">Debe permitir mínimo 5 pasos por prenda y guardarse automáticamente.</td>
+                    </tr>
+                    <tr>
+                        <td class="story-id">HU02</td>
+                        <td class="story-name">Captura de tiempos por actividad</td>
+                        <td><span class="user-type operario">Operario</span></td>
+                        <td><div class="points">4</div></td>
+                        <td class="description">Como operario, quiero registrar automáticamente el tiempo que toma cada actividad para medir mi rendimiento.</td>
+                        <td class="observations">Debe integrarse con un cronómetro interno activo al iniciar.</td>
+                        <td class="criteria">El sistema debe mostrar tiempo estimado y real al finalizar cada tarea.</td>
+                    </tr>
+                    <tr>
+                        <td class="story-id">HU03</td>
+                        <td class="story-name">Captura de fotos por etapa</td>
+                        <td><span class="user-type operario">Operario</span></td>
+                        <td><div class="points">3</div></td>
+                        <td class="description">Como operario, quiero tomar fotos de cada etapa del proceso para documentar visualmente los avances de producción.</td>
+                        <td class="observations">Debe guardar la imagen directamente vinculada al número de prenda y paso.</td>
+                        <td class="criteria">Las imágenes deben visualizarse en el panel del supervisor y en los reportes.</td>
+                    </tr>
+                    <tr>
+                        <td class="story-id">HU04</td>
+                        <td class="story-name">Cálculo de productividad por operario</td>
+                        <td><span class="user-type supervisor">Supervisor</span></td>
+                        <td><div class="points">6</div></td>
+                        <td class="description">Como supervisor, quiero conocer la cantidad de prendas elaboradas por hora por cada operario para evaluar su rendimiento.</td>
+                        <td class="observations">El sistema debe usar datos de tiempo y cantidad producida.</td>
+                        <td class="criteria">Debe generar un promedio y un historial por operario.</td>
+                    </tr>
+                    <tr>
+                        <td class="story-id">HU05</td>
+                        <td class="story-name">Generación de reportes de producción</td>
+                        <td><span class="user-type supervisor">Supervisor</span></td>
+                        <td><div class="points">7</div></td>
+                        <td class="description">Como supervisor, quiero generar reportes que incluyan fotos, pasos y tiempos por prenda para evaluar el proceso completo.</td>
+                        <td class="observations">Exportable a Excel y PDF, con filtros por fecha y tipo de prenda.</td>
+                        <td class="criteria">Debe incluir todos los datos por prenda, operario y lote.</td>
+                    </tr>
+                    <tr>
+                        <td class="story-id">HU06</td>
+                        <td class="story-name">Cálculo de costo unitario</td>
+                        <td><span class="user-type administrativo">Administrativo</span></td>
+                        <td><div class="points">8</div></td>
+                        <td class="description">Como administrativo, quiero saber cuánto cuesta producir cada prenda basándome en tiempos y recursos utilizados.</td>
+                        <td class="observations">Debe considerar tiempo, tipo de prenda, operario y materiales.</td>
+                        <td class="criteria">El sistema debe mostrar automáticamente el costo unitario final.</td>
+                    </tr>
+                    <tr>
+                        <td class="story-id">HU07</td>
+                        <td class="story-name">Cálculo de costo total por lote</td>
+                        <td><span class="user-type administrativo">Administrativo</span></td>
+                        <td><div class="points">5</div></td>
+                        <td class="description">Como administrativo, quiero calcular el costo total de producción por lote para facilitar la gestión financiera.</td>
+                        <td class="observations">El sistema debe sumar los costos unitarios según la cantidad procesada.</td>
+                        <td class="criteria">El valor total debe generarse en el informe unitarios según cantidad.</td>
+                    </tr>
+                    <tr>
+                        <td class="story-id">HU08</td>
+                        <td class="story-name">Configuración de pasos estándar</td>
+                        <td><span class="user-type supervisor">Supervisor</span></td>
+                        <td><div class="points">4</div></td>
+                        <td class="description">Como supervisor, quiero definir pasos estándar por tipo de prenda para tener una guía estructurada para el operario.</td>
+                        <td class="observations">Debe permitir agregar, editar y guardar secuencias por prenda.</td>
+                        <td class="criteria">Cada tipo de prenda debe tener al menos una configuración registrada.</td>
+                    </tr>
+                    <tr>
+                        <td class="story-id">HU09</td>
+                        <td class="story-name">Alertas de desviaciones de productividad</td>
+                        <td><span class="user-type supervisor">Supervisor</span></td>
+                        <td><div class="points">6</div></td>
+                        <td class="description">Como supervisor, quiero recibir alertas cuando un operario se desvía del tiempo estándar para tomar acciones correctivas.</td>
+                        <td class="observations">El sistema debe comparar en tiempo real el tiempo estándar.</td>
+                        <td class="criteria">Una notificación debe mostrarse cuando la diferencia supere el 10%.</td>
+                    </tr>
+                    <tr>
+                        <td class="story-id">HU10</td>
+                        <td class="story-name">Exportación de datos</td>
+                        <td><span class="user-type administrativo">Administrativo</span></td>
+                        <td><div class="points">3</div></td>
+                        <td class="description">Como administrador, quiero poder exportar todos los datos en formatos Excel y PDF para respaldos y análisis externos.</td>
+                        <td class="observations">Debe hacer un botón de exportación general por módulo de datos.</td>
+                        <td class="criteria">Los archivos deben descargarse por lote, prenda o fecha.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">10</div>
+                <div class="stat-label">Historias Totales</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">51</div>
+                <div class="stat-label">Puntos de Historia</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Tipos de Usuario</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Funcionalidad de búsqueda
+        const searchInput = document.getElementById('searchInput');
+        const table = document.getElementById('userStoriesTable');
+        const rows = table.querySelectorAll('tbody tr');
+
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+
+        // Animación de entrada
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        rows.forEach(row => {
+            row.style.opacity = '0';
+            row.style.transform = 'translateY(20px)';
+            row.style.transition = 'all 0.5s ease';
+            observer.observe(row);
+        });
+    </script>
+</body>
+</html>
